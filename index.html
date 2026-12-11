@@ -4,35 +4,85 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FrameKatha — "Every Frame Tells a Story." | Creative Studio</title>
+    <title>FrameKatha — "Every Frame Tells a Story." | Creative Studio by Paras Aware</title>
     <meta
       name="description"
-      content="FrameKatha is a creative visual storytelling studio specializing in cinematic photography, digital concept art, before/after color grading, poster design, high-CTR thumbnails, and 4K video editing."
+      content="FrameKatha is a creative visual storytelling studio by Paras Aware specializing in cinematic photography, digital concept art, before/after color grading, poster design, high-CTR thumbnails, and 4K video editing."
     />
     <meta
       name="keywords"
-      content="FrameKatha, photography portfolio, cinematic video editing, color grading, digital art, poster design, YouTube thumbnails, Paras Aware"
+      content="FrameKatha, FrameKatha Studio, Frame Katha, photography portfolio, cinematic video editing, color grading, digital art, poster design, YouTube thumbnails, Paras Aware"
     />
     <meta name="author" content="Paras Aware" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="theme-color" content="#08080c" />
+    <link rel="canonical" href="https://framekatha-api-studio.netlify.app/" />
 
-    <!-- Open Graph Metadata for Social Sharing -->
+    <!-- Open Graph Metadata for Social & Search Sharing -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="FrameKatha — Every Frame Tells a Story." />
+    <meta property="og:site_name" content="FrameKatha" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:url" content="https://framekatha-api-studio.netlify.app/" />
+    <meta property="og:title" content="FrameKatha — Every Frame Tells a Story. | Creative Studio" />
     <meta
       property="og:description"
-      content="Explore FrameKatha's creative portfolio of photography, digital art, color grading, and video editing."
+      content="Explore FrameKatha by Paras Aware — cinematic photography, digital art, DaVinci Resolve color grading, poster design, thumbnails, and 4K video editing."
     />
-    <meta property="og:image" content="/logo.png" />
+    <meta property="og:image" content="https://framekatha-api-studio.netlify.app/logo.png" />
+    <meta property="og:image:alt" content="FrameKatha Creative Studio Logo" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="FrameKatha — Every Frame Tells a Story." />
+    <meta name="twitter:title" content="FrameKatha — Every Frame Tells a Story. | Creative Studio" />
     <meta
       name="twitter:description"
-      content="Explore FrameKatha's creative portfolio of photography, digital art, color grading, and video editing."
+      content="Explore FrameKatha by Paras Aware — cinematic photography, digital art, color grading, and 4K video editing."
     />
-    <meta name="twitter:image" content="/logo.png" />
+    <meta name="twitter:image" content="https://framekatha-api-studio.netlify.app/logo.png" />
+
+    <!-- Schema.org Structured Data for Google Search -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://framekatha-api-studio.netlify.app/#website",
+            "url": "https://framekatha-api-studio.netlify.app/",
+            "name": "FrameKatha",
+            "alternateName": ["FrameKatha Studio", "Frame Katha", "FrameKatha by Paras Aware"],
+            "description": "Every Frame Tells a Story. Creative visual storytelling studio specializing in photography, digital art, color grading, poster design, thumbnails, and 4K video editing.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": "https://framekatha-api-studio.netlify.app/portfolio?q={search_term_string}",
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "ProfessionalService",
+            "@id": "https://framekatha-api-studio.netlify.app/#organization",
+            "name": "FrameKatha",
+            "url": "https://framekatha-api-studio.netlify.app/",
+            "logo": "https://framekatha-api-studio.netlify.app/logo.png",
+            "image": "https://framekatha-api-studio.netlify.app/logo.png",
+            "description": "FrameKatha is a creative visual storytelling studio created by Paras Aware offering cinematic photography, digital art, photo editing, poster design, YouTube thumbnails, and 4K video editing.",
+            "founder": {
+              "@type": "Person",
+              "name": "Paras Aware"
+            },
+            "email": "parasaware05@gmail.com",
+            "telephone": "+91-8828447337",
+            "areaServed": "IN",
+            "sameAs": [
+              "https://instagram.com/framekatha",
+              "https://github.com/parasaware30/Framekatha",
+              "https://github.com/NINJAfighter01/FrameKatha-"
+            ]
+          }
+        ]
+      }
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -43,6 +93,20 @@
   </head>
   <body class="bg-[#08080c] text-slate-100 antialiased selection:bg-purple-500 selection:text-white font-sans overflow-x-hidden">
     <div id="root"></div>
+    <noscript>
+      <main style="max-width:800px;margin:40px auto;padding:20px;font-family:sans-serif;color:#f8fafc;">
+        <h1>FrameKatha — Every Frame Tells a Story.</h1>
+        <p>FrameKatha is a creative visual storytelling studio by Paras Aware specializing in cinematic photography, digital art, before &amp; after color grading, poster design, YouTube thumbnails, and 4K video editing.</p>
+        <nav>
+          <a href="/">Home</a> |
+          <a href="/portfolio">Portfolio</a> |
+          <a href="/services">Services</a> |
+          <a href="/pricing">Pricing</a> |
+          <a href="/about">About</a> |
+          <a href="/contact">Contact</a>
+        </nav>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

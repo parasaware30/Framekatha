@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { useParams, useSearchParams, Link } from "react-router-dom";
 import { SiteLayout } from "@/components/SiteLayout";
 import { BeforeAfterSlider } from "@/components/BeforeAfterSlider";
+import { applyPageSeo } from "@/components/SeoHead";
 import { fetchProjectBySlug, fetchProjects, incrementProjectViews, toggleProjectLike, addProjectComment, deleteProjectComment } from "@/lib/api";
 import { downloadFilesAsZip } from "@/lib/zip-download";
 import {
@@ -238,6 +239,17 @@ export function ProjectDetailPage() {
         setIsLiked(localStorage.getItem(`fk_liked_${data.id}`) === "true");
         const initialMedia = (data.images && data.images.length > 0) ? data.images[0] : (data.afterImage || data.beforeImage || data.thumbnail || "");
         setActiveMedia(initialMedia);
+
+        if (data?.title) {
+          applyPageSeo({
+            title: `${data.title} — ${data.category || "Portfolio"} | FrameKatha`,
+            description:
+              data.description ||
+              `Explore ${data.title} (${data.category || "Creative Project"}) at FrameKatha Studio by Paras Aware.`,
+            path: `/portfolio/${data.slug || slug}`,
+            image: data.thumbnail || initialMedia || "/logo.png",
+          });
+        }
         
         // Auto increment views once per project ID
         if (data?.id && viewIncrementedRef.current !== data.id) {

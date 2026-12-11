@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /client-portal
+Disallow: /proof
+
+Sitemap: https://framekatha-api-studio.netlify.app/sitemap.xml

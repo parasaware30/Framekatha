@@ -12,13 +12,14 @@ import { AdminPage } from '@/routes/admin';
 import { ClientPortalPage } from '@/routes/client-portal';
 import { NotFoundPage } from '@/routes/not-found';
 import { MaintenancePage } from '@/components/MaintenancePage';
+import { SeoHead } from '@/components/SeoHead';
 import { fetchSiteSettings } from '@/lib/api';
 import '@/index.css';
 
 /**
- * App shell that checks maintenance mode before rendering any public page.
- * /admin is ALWAYS accessible regardless of maintenance mode (admin needs to be
- * able to turn maintenance mode OFF again).
+ * App shell that renders immediately for fast first paint & search engine indexing,
+ * while asynchronously checking maintenance mode in the background.
+ * /admin is ALWAYS accessible regardless of maintenance mode.
  */
 function AppShell() {
   const location = useLocation();
@@ -26,12 +27,10 @@ function AppShell() {
 
   const [maintenanceMode, setMaintenanceMode] = useState<boolean>(false);
   const [maintenanceMessage, setMaintenanceMessage] = useState<string>('');
-  const [checked, setChecked] = useState<boolean>(false);
 
   useEffect(() => {
-    // Skip maintenance check for admin route
     if (isAdminRoute) {
-      setChecked(true);
+      setMaintenanceMode(false);
       return;
     }
     fetchSiteSettings()
@@ -40,22 +39,24 @@ function AppShell() {
         setMaintenanceMessage(data?.maintenanceMessage || "We're currently performing scheduled maintenance. Please check back shortly! 🚀");
       })
       .catch(() => {
-        // If backend unreachable, don't block the site
         setMaintenanceMode(false);
-      })
-      .finally(() => setChecked(true));
+      });
   }, [isAdminRoute]);
-
-  // Brief loading state (prevents flash)
-  if (!checked) return null;
 
   // Show maintenance page to public when mode is ON
   if (maintenanceMode && !isAdminRoute) {
-    return <MaintenancePage message={maintenanceMessage} />;
+    return (
+      <>
+        <SeoHead />
+        <MaintenancePage message={maintenanceMessage} />
+      </>
+    );
   }
 
   return (
-    <Routes>
+    <>
+      <SeoHead />
+      <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/portfolio" element={<PortfolioPage />} />
       <Route path="/portfolio/:slug" element={<ProjectDetailPage />} />
@@ -69,6 +70,7 @@ function AppShell() {
       <Route path="/admin" element={<AdminPage />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
+    </>
   );
 }
 

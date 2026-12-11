@@ -119,6 +119,54 @@ export default async (req: Request, context: Context) => {
       });
     }
 
+    // ── DYNAMIC XML SITEMAP FOR GOOGLE SEARCH ──────────────────────────────
+    if (path === "/api/sitemap.xml" && method === "GET") {
+      const origin = `${url.protocol}//${url.host}`;
+      const baseUrl = origin.includes("netlify.app") && !origin.includes("--")
+        ? origin
+        : "https://framekatha-api-studio.netlify.app";
+      const projects = await getCollection<any[]>("projects", SEED_DATA.projects || []);
+      const today = new Date().toISOString().split("T")[0];
+
+      const staticRoutes = [
+        { loc: `${baseUrl}/`, priority: "1.0", changefreq: "weekly", lastmod: today },
+        { loc: `${baseUrl}/portfolio`, priority: "0.9", changefreq: "weekly", lastmod: today },
+        { loc: `${baseUrl}/services`, priority: "0.85", changefreq: "monthly", lastmod: today },
+        { loc: `${baseUrl}/pricing`, priority: "0.8", changefreq: "monthly", lastmod: today },
+        { loc: `${baseUrl}/about`, priority: "0.8", changefreq: "monthly", lastmod: today },
+        { loc: `${baseUrl}/contact`, priority: "0.8", changefreq: "monthly", lastmod: today },
+      ];
+
+      const escapeXml = (str: string) =>
+        str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+
+      const projectRoutes = (Array.isArray(projects) ? projects : [])
+        .filter((p) => p && p.published !== false && p.slug)
+        .map((p) => ({
+          loc: `${baseUrl}/portfolio/${encodeURIComponent(p.slug)}`,
+          priority: "0.75",
+          changefreq: "weekly",
+          lastmod: (p.updatedAt || p.createdAt || today).split("T")[0],
+        }));
+
+      const allUrls = [...staticRoutes, ...projectRoutes]
+        .map(
+          (u) =>
+            `  <url>\n    <loc>${escapeXml(u.loc)}</loc>\n    <lastmod>${escapeXml(u.lastmod)}</lastmod>\n    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`
+        )
+        .join("\n");
+
+      const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${allUrls}\n</urlset>\n`;
+      return new Response(xml, {
+        status: 200,
+        headers: {
+          "Content-Type": "application/xml; charset=utf-8",
+          "Cache-Control": "public, max-age=300",
+          "Access-Control-Allow-Origin": "*",
+        },
+      });
+    }
+
     // ── MEDIA FILE SERVING ─────────────────────────────────────────────────
     if (path.startsWith("/api/uploads/") && method === "GET") {
       const fileId = path.replace("/api/uploads/", "");
@@ -718,5 +766,5 @@ export default async (req: Request, context: Context) => {
 };
 
 export const config: Config = {
-  path: "/api/*"
+  path: ["/api/*", "/sitemap.xml"]
 };
