@@ -1,7 +1,9 @@
-FrameKatha Link:- https://framekatha-studio.surge.sh 
 # FrameKatha — "Every Frame Tells a Story."
 
-**FrameKatha** is a modern, high-performance creative studio website designed for visual storytelling, cinematic photography, digital art, color grading, poster design, high-CTR thumbnails, and 4K video editing.
+🌐 **Official Website (Google-Indexed Production):** [https://framekatha-api-studio.netlify.app](https://framekatha-api-studio.netlify.app)  
+🔗 **Mirror Link:** [https://framekatha-studio.surge.sh](https://framekatha-studio.surge.sh)
+
+**FrameKatha** is a modern, high-performance creative studio website founded by **Paras Aware** for visual storytelling, cinematic photography, digital art, DaVinci Resolve color grading, poster design, high-CTR YouTube thumbnails, and 4K video editing.
 
 ---
 
